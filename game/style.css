@@ -1,0 +1,36 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #05060f;
+  color: #d7f9ff;
+  font-family: "Courier New", monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+#cabinet {
+  border: 3px solid #1e3a5f;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: #0a0e22;
+  box-shadow: 0 0 42px rgba(40, 140, 255, .35);
+}
+#hud, #hud-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 4px 2px;
+}
+#hud-score { color: #ffe45e; }
+#hud-wave { color: #7df9ff; }
+#hud-lives { color: #ff5e7a; }
+#hud-combo { color: #ffb35e; min-width: 220px; }
+#hud-bombs { color: #b8ff5e; }
+#hud-weapon { color: #c9a7ff; }
+#screen {
+  display: block;
+  background: #040512;
+  border: 1px solid #16324f;
+}
