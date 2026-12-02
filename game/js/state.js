@@ -11,6 +11,7 @@ export function newGame() {
     enemies: [], bullets: [], pickups: [], particles: [],
     stars: Array.from({ length: 90 }, () => ({ x: Math.random() * W, y: Math.random() * H, s: 0.4 + Math.random() * 1.6 })),
     spawnQueue: [], spawnTimer: 0, waveState: "fight", shake: 0, flash: 0, time: 0,
+    banner: "", bannerTimer: 0,
   };
 }
 
@@ -97,6 +98,10 @@ export function update(g, dt, input) {
     g.spawnTimer -= dt;
     if (g.spawnTimer <= 0) { g.enemies.push(g.spawnQueue.shift()); g.spawnTimer = Math.max(0.35, 1.1 - g.wave * 0.06); }
   } else if (!g.enemies.length && g.mode === "play") {
+    const clearBonus = 250 * g.wave;
+    g.score += clearBonus;
+    g.banner = `WAVE ${g.wave} CLEAR  +${clearBonus}`;
+    g.bannerTimer = 1.6;
     g.wave++; startWave(g);
   }
   // enemies fire
@@ -149,6 +154,7 @@ export function update(g, dt, input) {
   for (const pt of g.particles) { pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt; }
   g.particles = g.particles.filter((pt) => pt.life > 0);
   if (g.comboTimer > 0) { g.comboTimer -= dt; if (g.comboTimer <= 0) g.combo = 0; }
+  if (g.bannerTimer > 0) g.bannerTimer -= dt;
   g.shake = Math.max(0, g.shake - dt * 30);
   g.flash = Math.max(0, g.flash - dt);
 }

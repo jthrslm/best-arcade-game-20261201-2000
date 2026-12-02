@@ -52,6 +52,7 @@ export function draw(ctx, g) {
   ctx.globalAlpha = 1;
   if (g.flash > 0) { ctx.fillStyle = `rgba(255,240,200,${g.flash * 0.8})`; ctx.fillRect(-20, -20, W + 40, H + 40); }
   ctx.restore();
+  if (g.bannerTimer > 0 && g.mode === "play") bigText(ctx, g.banner, 330, 40, "#b8ff5e");
   if (g.mode === "title") drawTitle(ctx);
   if (g.mode === "over") drawOver(ctx, g);
 }
